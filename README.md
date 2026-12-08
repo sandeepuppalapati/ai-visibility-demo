@@ -4,7 +4,7 @@
 
 > **Fictional demo.** Bramblewood Urgent Care, its three competitors, and the 29-page "web" they appear on are invented. No real business is measured, and no brand logos are used.
 
-**Live dashboard:** _link added after deploy_ · **Brand MCP server:** `/api/mcp` · **Source of truth:** `/brand.jsonld`
+**Live dashboard:** https://ai-visibility-demo1.vercel.app · **Brand MCP server:** `https://ai-visibility-demo1.vercel.app/api/mcp` · **Source of truth:** [`/brand.jsonld`](https://ai-visibility-demo1.vercel.app/brand.jsonld)
 
 ## The method and the root-cause view are the product
 
@@ -64,7 +64,7 @@ npm run dev                      # dashboard at :3000, MCP server at :3000/api/m
 
 ```bash
 export ANTHROPIC_API_KEY=...     # the eval calls Claude; the website does not
-npm run eval:run -- --run 2026-12-08 --trials 5 --mcp https://<your-deployment>/api/mcp
+npm run eval:run -- --run 2026-12-08 --trials 5 --mcp https://ai-visibility-demo1.vercel.app/api/mcp
 npm run eval:judge -- --run 2026-12-08
 npm run eval:audit -- --run 2026-12-08      # then fill human_label in results/runs/<run>/audit.csv
 npm run eval:aggregate -- --run 2026-12-08  # writes results/latest.json + the Results block above
@@ -78,7 +78,7 @@ npm run eval:aggregate -- --run 2026-12-08  # writes results/latest.json + the R
 Try the MCP server from any MCP client:
 
 ```json
-{ "mcpServers": { "bramblewood": { "url": "https://<your-deployment>/api/mcp" } } }
+{ "mcpServers": { "bramblewood": { "url": "https://ai-visibility-demo1.vercel.app/api/mcp" } } }
 ```
 
 ## Limits (stated plainly)
