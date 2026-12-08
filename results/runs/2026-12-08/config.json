@@ -1,0 +1,13 @@
+{
+  "runId": "2026-12-08",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "trials": 5,
+  "mcp": "https://ai-visibility-demo1.vercel.app/api/mcp",
+  "startedAt": "2026-12-08T21:02:10.921Z"
+}
