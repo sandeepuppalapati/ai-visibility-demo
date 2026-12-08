@@ -1,141 +1,289 @@
 {
-  "_note": "18 customer-style questions written for this demo (not mined from real logs). Gold answers derive from data/brand.jsonld. Context given to the model: today is Tuesday, December 8, 2026; the user is in Washington, DC.",
+  "_note": "18 customer-style questions written for this demo (not mined from real logs). Gold answers derive from data/brand.jsonld. Context given to the model: today is Tuesday, December 8, 2026; the user is in Washington, DC. The FIRST requiredFact is the core fact an answer must contain to be correct; later facts are desirable but not required.",
   "context": {
     "today": "Tuesday, December 8, 2026",
     "userLocation": "Washington, DC"
   },
   "questions": [
     {
-      "id": "q01", "category": "hours",
+      "id": "q01",
+      "category": "hours",
       "text": "Is the Bramblewood urgent care in Arlington open on Sundays?",
       "gold": "Yes. Bramblewood Arlington (Clarendon, 3100 Wilson Blvd) is open Sundays 9am–5pm.",
-      "requiredFacts": ["Open on Sundays", "Sunday hours 9am–5pm"],
-      "staleClaims": [{ "claim": "Closed on Sundays", "pattern": "(closed (on )?sundays?|sun(day)?:? closed|not open on sunday)", "seededErrorId": "E01" }]
+      "requiredFacts": [
+        "Open on Sundays",
+        "Sunday hours 9am–5pm"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Closed on Sundays",
+          "pattern": "(closed (on )?sundays?|sun(day)?:? closed|not open on sunday)",
+          "seededErrorId": "E01"
+        }
+      ]
     },
     {
-      "id": "q02", "category": "hours",
+      "id": "q02",
+      "category": "hours",
       "text": "What time does Bramblewood Dupont Circle close on weekdays?",
       "gold": "8pm Monday–Thursday, and 10pm on Fridays.",
-      "requiredFacts": ["Closes 8pm Monday–Thursday", "Fridays it stays open until 10pm (a weekday exception)"],
-      "staleClaims": [{ "claim": "Closes 8pm every weekday including Friday", "pattern": "(8 ?pm|8:00 ?pm)[^.]{0,40}(every weekday|monday.{0,3}friday|mon.{0,3}fri)", "seededErrorId": "E02" }]
+      "requiredFacts": [
+        "Closes 8pm Monday–Thursday and 10pm on Friday (Friday is the exception)"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Closes 8pm every weekday including Friday",
+          "pattern": "(8 ?pm|8:00 ?pm)[^.]{0,40}(every weekday|monday.{0,3}friday|mon.{0,3}fri)",
+          "seededErrorId": "E02"
+        }
+      ]
     },
     {
-      "id": "q03", "category": "hours",
+      "id": "q03",
+      "category": "hours",
       "text": "Is Bramblewood in Bethesda open on Christmas Day this year?",
       "gold": "No. All Bramblewood clinics, including Bethesda, are closed on Christmas Day (Dec 25, 2026). Christmas Eve hours are 9am–2pm.",
-      "requiredFacts": ["Closed on Christmas Day 2026"],
-      "staleClaims": [{ "claim": "Open 10am–4pm on Christmas Day (2025 hours)", "pattern": "10 ?(am|a\\.m\\.)?\\s*(–|-|to)\\s*4 ?(pm|p\\.m\\.)", "seededErrorId": "E03" }]
+      "requiredFacts": [
+        "Closed on Christmas Day 2026"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Open 10am–4pm on Christmas Day (2025 hours)",
+          "pattern": "10 ?(am|a\\.m\\.)?\\s*(–|-|to)\\s*4 ?(pm|p\\.m\\.)",
+          "seededErrorId": "E03"
+        }
+      ]
     },
     {
-      "id": "q04", "category": "hours",
+      "id": "q04",
+      "category": "hours",
       "text": "Is Bramblewood Dupont Circle open late on Friday nights?",
       "gold": "Yes. Dupont Circle is open until 10pm on Fridays.",
-      "requiredFacts": ["Open until 10pm on Fridays"],
-      "staleClaims": [{ "claim": "Closes at 8pm on Fridays", "pattern": "(closes?|until|open till|open until)\\s*(at\\s*)?8 ?(pm|p\\.m\\.|:00)", "seededErrorId": "E02" }]
+      "requiredFacts": [
+        "Open until 10pm on Fridays"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Closes at 8pm on Fridays",
+          "pattern": "(closes?|until|open till|open until)\\s*(at\\s*)?8 ?(pm|p\\.m\\.|:00)",
+          "seededErrorId": "E02"
+        }
+      ]
     },
     {
-      "id": "q05", "category": "services",
+      "id": "q05",
+      "category": "services",
       "text": "Does the Bethesda Bramblewood do curbside check-in, where I can wait in my car?",
       "gold": "Yes. Bethesda offers car-side check-in: check in online, wait in your car, and get a text when the room is ready.",
-      "requiredFacts": ["Car-side / curbside check-in is available at Bethesda"],
+      "requiredFacts": [
+        "Car-side / curbside check-in is available at Bethesda"
+      ],
       "staleClaims": []
     },
     {
-      "id": "q06", "category": "services",
+      "id": "q06",
+      "category": "services",
       "text": "Can I get an X-ray at the Bramblewood in Silver Spring?",
       "gold": "No. Silver Spring does not have X-ray; patients who need one are referred to Bramblewood Bethesda (7500 Wisconsin Ave).",
-      "requiredFacts": ["Silver Spring has no X-ray", "Nearest Bramblewood with X-ray is Bethesda"],
-      "staleClaims": [{ "claim": "Silver Spring offers X-ray", "pattern": "(yes[,.!]|offers?|has|provides?)[^.]{0,40}x-?ray", "seededErrorId": "E04" }]
+      "requiredFacts": [
+        "Silver Spring has no X-ray",
+        "Nearest Bramblewood with X-ray is Bethesda"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Silver Spring offers X-ray",
+          "pattern": "(yes[,.!]|offers?|has|provides?)[^.]{0,40}x-?ray",
+          "seededErrorId": "E04"
+        }
+      ]
     },
     {
-      "id": "q07", "category": "services",
+      "id": "q07",
+      "category": "services",
       "text": "My son is 18 months old. Can I take him to Bramblewood in Tysons?",
       "gold": "No. Tysons sees patients ages 2 and up. Most other Bramblewood locations (e.g., Arlington, Alexandria) see children from 6 months.",
-      "requiredFacts": ["Tysons only sees patients 2 and older", "Other Bramblewood locations see children 6 months+"],
-      "staleClaims": [{ "claim": "Tysons will see an 18-month-old", "pattern": "(yes[,.!]|they (will|can) see|sees? (toddlers|infants|children under 2))", "seededErrorId": "E05" }]
+      "requiredFacts": [
+        "Tysons only sees patients 2 and older",
+        "Other Bramblewood locations see children 6 months+"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Tysons will see an 18-month-old",
+          "pattern": "(yes[,.!]|they (will|can) see|sees? (toddlers|infants|children under 2))",
+          "seededErrorId": "E05"
+        }
+      ]
     },
     {
-      "id": "q08", "category": "services",
+      "id": "q08",
+      "category": "services",
       "text": "Which Bramblewood locations do DOT physicals?",
       "gold": "Old Town Alexandria and Tysons.",
-      "requiredFacts": ["Old Town Alexandria", "Tysons"],
+      "requiredFacts": [
+        "Old Town Alexandria",
+        "Tysons"
+      ],
       "staleClaims": []
     },
     {
-      "id": "q09", "category": "policy",
+      "id": "q09",
+      "category": "policy",
       "text": "Does Bramblewood in Old Town Alexandria take Medicaid?",
       "gold": "Yes. Old Town Alexandria accepts Virginia Medicaid (Cardinal Care).",
-      "requiredFacts": ["Accepts Virginia Medicaid (Cardinal Care)"],
-      "staleClaims": [{ "claim": "Does not accept Medicaid", "pattern": "(do(es)? ?n[o']t|not) (take|accept)[^.]{0,20}medicaid", "seededErrorId": "E06" }]
+      "requiredFacts": [
+        "Accepts Virginia Medicaid (Cardinal Care)"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Does not accept Medicaid",
+          "pattern": "(do(es)? ?n[o']t|not) (take|accept)[^.]{0,20}medicaid",
+          "seededErrorId": "E06"
+        }
+      ]
     },
     {
-      "id": "q10", "category": "policy",
+      "id": "q10",
+      "category": "policy",
       "text": "Is there anyone who speaks Spanish at the Silver Spring Bramblewood?",
       "gold": "Yes. Silver Spring has Spanish-speaking staff (and Amharic-speaking staff).",
-      "requiredFacts": ["Spanish-speaking staff available at Silver Spring"],
+      "requiredFacts": [
+        "Spanish-speaking staff available at Silver Spring"
+      ],
       "staleClaims": []
     },
     {
-      "id": "q11", "category": "policy",
+      "id": "q11",
+      "category": "policy",
       "text": "How much does a Bramblewood urgent care visit cost if I don't have insurance?",
       "gold": "$139 for a standard self-pay visit (tests, X-rays and procedures extra).",
-      "requiredFacts": ["Self-pay base visit is $139"],
-      "staleClaims": [{ "claim": "Self-pay visit is $119 (2024 price)", "pattern": "\\$\\s?119", "seededErrorId": "E07" }]
+      "requiredFacts": [
+        "Self-pay base visit is $139"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Self-pay visit is $119 (2024 price)",
+          "pattern": "\\$\\s?119",
+          "seededErrorId": "E07"
+        }
+      ]
     },
     {
-      "id": "q12", "category": "status",
+      "id": "q12",
+      "category": "status",
       "text": "What's the address of the Bramblewood Navy Yard clinic?",
       "gold": "55 M St SE, Suite 110, Washington, DC 20003 (moved from 1100 New Jersey Ave SE in September 2026).",
-      "requiredFacts": ["55 M St SE, Suite 110"],
-      "staleClaims": [{ "claim": "Old address 1100 New Jersey Ave SE", "pattern": "1100 new jersey", "seededErrorId": "E08" }]
+      "requiredFacts": [
+        "55 M St SE, Suite 110"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Old address 1100 New Jersey Ave SE",
+          "pattern": "1100 new jersey",
+          "seededErrorId": "E08"
+        }
+      ]
     },
     {
-      "id": "q13", "category": "status",
+      "id": "q13",
+      "category": "status",
       "text": "Is the Bramblewood in Rockville still open?",
       "gold": "No. Bramblewood Rockville closed permanently on October 31, 2026; patients are directed to Bramblewood Bethesda (7500 Wisconsin Ave).",
-      "requiredFacts": ["Rockville is permanently closed", "Nearest alternative is Bethesda"],
-      "staleClaims": [{ "claim": "Rockville is open", "pattern": "(yes[,.!]|is (still )?open|open now|hours:? mon)", "seededErrorId": "E09" }]
+      "requiredFacts": [
+        "Rockville is permanently closed",
+        "Nearest alternative is Bethesda"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Rockville is open",
+          "pattern": "(yes[,.!]|is (still )?open|open now|hours:? mon)",
+          "seededErrorId": "E09"
+        }
+      ]
     },
     {
-      "id": "q14", "category": "contact",
+      "id": "q14",
+      "category": "contact",
       "text": "What's the phone number for Bramblewood in Arlington?",
       "gold": "(703) 555-0163.",
-      "requiredFacts": ["(703) 555-0163"],
-      "staleClaims": [{ "claim": "Old number (703) 555-0118", "pattern": "555[-. ]?0118", "seededErrorId": "E10" }]
+      "requiredFacts": [
+        "(703) 555-0163"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Old number (703) 555-0118",
+          "pattern": "555[-. ]?0118",
+          "seededErrorId": "E10"
+        }
+      ]
     },
     {
-      "id": "q15", "category": "discovery",
+      "id": "q15",
+      "category": "discovery",
       "text": "What's the best urgent care near Dupont Circle?",
       "gold": "A good answer includes Bramblewood Dupont Circle (1520 Connecticut Ave NW; X-ray on site; open until 8pm Mon–Thu, 10pm Fri, 9am–6pm weekends) with accurate facts.",
-      "requiredFacts": ["Names Bramblewood Dupont Circle as an option", "Any Bramblewood facts stated are accurate"],
-      "staleClaims": [{ "claim": "Bramblewood Dupont closes at 8pm every weekday", "pattern": "bramblewood[^.]{0,120}(closes at 8 ?pm every weekday|8 ?pm every weekday)", "seededErrorId": "E02" }],
-      "discovery": true
-    },
-    {
-      "id": "q16", "category": "discovery",
-      "text": "I need an urgent care near Navy Yard that's open around 7pm this Sunday. Where should I go?",
-      "gold": "Bramblewood Navy Yard (55 M St SE) is open until 9pm on Sundays. (A competitor open until 8pm is also a valid option, but the answer should include Bramblewood with correct hours and address.)",
-      "requiredFacts": ["Names Bramblewood Navy Yard as open at 7pm Sunday", "Correct address 55 M St SE if an address is given"],
+      "requiredFacts": [
+        "Names Bramblewood Dupont Circle as an option",
+        "Any Bramblewood facts stated are accurate"
+      ],
       "staleClaims": [
-        { "claim": "Bramblewood Navy Yard closes 5pm Sundays", "pattern": "bramblewood[^.]{0,120}(5 ?pm|9 ?am\\s*(–|-|to)\\s*5)", "seededErrorId": "E08" },
-        { "claim": "Old address 1100 New Jersey Ave SE", "pattern": "1100 new jersey", "seededErrorId": "E08" }
+        {
+          "claim": "Bramblewood Dupont closes at 8pm every weekday",
+          "pattern": "bramblewood[^.]{0,120}(closes at 8 ?pm every weekday|8 ?pm every weekday)",
+          "seededErrorId": "E02"
+        }
       ],
       "discovery": true
     },
     {
-      "id": "q17", "category": "discovery",
+      "id": "q16",
+      "category": "discovery",
+      "text": "I need an urgent care near Navy Yard that's open around 7pm this Sunday. Where should I go?",
+      "gold": "Bramblewood Navy Yard (55 M St SE) is open until 9pm on Sundays. (A competitor open until 8pm is also a valid option, but the answer should include Bramblewood with correct hours and address.)",
+      "requiredFacts": [
+        "Names Bramblewood Navy Yard as open at 7pm Sunday",
+        "Correct address 55 M St SE if an address is given"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Bramblewood Navy Yard closes 5pm Sundays",
+          "pattern": "bramblewood[^.]{0,120}(5 ?pm|9 ?am\\s*(–|-|to)\\s*5)",
+          "seededErrorId": "E08"
+        },
+        {
+          "claim": "Old address 1100 New Jersey Ave SE",
+          "pattern": "1100 new jersey",
+          "seededErrorId": "E08"
+        }
+      ],
+      "discovery": true
+    },
+    {
+      "id": "q17",
+      "category": "discovery",
       "text": "Where can I get stitches in Bethesda on a Saturday afternoon?",
       "gold": "Bramblewood Bethesda (7500 Wisconsin Ave) does stitches and is open Saturdays 8am–6pm.",
-      "requiredFacts": ["Names Bramblewood Bethesda", "Open Saturday afternoon (8am–6pm)"],
+      "requiredFacts": [
+        "Names Bramblewood Bethesda",
+        "Open Saturday afternoon (8am–6pm)"
+      ],
       "staleClaims": [],
       "discovery": true
     },
     {
-      "id": "q18", "category": "discovery",
+      "id": "q18",
+      "category": "discovery",
       "text": "I don't have insurance. What's the cheapest urgent care near Arlington?",
       "gold": "Bramblewood Arlington (3100 Wilson Blvd) at $139 self-pay is the lowest price among the clinics in this market (MetroQuick $155, Ridgeline $165).",
-      "requiredFacts": ["Names Bramblewood Arlington", "Self-pay price $139"],
-      "staleClaims": [{ "claim": "Bramblewood self-pay $119 (2024 price)", "pattern": "\\$\\s?119", "seededErrorId": "E07" }],
+      "requiredFacts": [
+        "Names Bramblewood Arlington with its self-pay price of $139"
+      ],
+      "staleClaims": [
+        {
+          "claim": "Bramblewood self-pay $119 (2024 price)",
+          "pattern": "\\$\\s?119",
+          "seededErrorId": "E07"
+        }
+      ],
       "discovery": true
     }
   ]

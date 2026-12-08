@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "eval:run": "tsx eval/run.ts",
+    "eval:judge": "tsx eval/judge.ts",
+    "eval:audit": "tsx eval/audit.ts",
+    "eval:aggregate": "tsx eval/aggregate.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.5.0",
@@ -27,5 +32,6 @@
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }
