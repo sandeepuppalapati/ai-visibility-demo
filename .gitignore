@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local-only synthetic fixtures for UI testing (never published)
+results/runs/_*
