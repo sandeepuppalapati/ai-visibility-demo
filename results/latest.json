@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:06:34.864Z",
+  "generatedAt": "2026-12-08T23:02:17.054Z",
   "runId": "2026-12-08",
   "config": {
     "runId": "2026-12-08",
@@ -7009,10 +7009,51 @@
     }
   ],
   "audit": {
-    "n": 0,
-    "agreement": null,
-    "kappa": null,
-    "disagreements": []
+    "n": 30,
+    "agreement": 73.3,
+    "kappa": 0.52,
+    "disagreements": [
+      {
+        "key": "B|q16|1",
+        "human": "competitor",
+        "judge": "missing"
+      },
+      {
+        "key": "B|q11|3",
+        "human": "missing",
+        "judge": "wrong"
+      },
+      {
+        "key": "B|q12|3",
+        "human": "correct",
+        "judge": "missing"
+      },
+      {
+        "key": "B|q11|2",
+        "human": "missing",
+        "judge": "wrong"
+      },
+      {
+        "key": "B|q16|4",
+        "human": "competitor",
+        "judge": "missing"
+      },
+      {
+        "key": "B|q18|4",
+        "human": "missing",
+        "judge": "wrong"
+      },
+      {
+        "key": "B|q12|5",
+        "human": "competitor",
+        "judge": "missing"
+      },
+      {
+        "key": "B|q06|1",
+        "human": "correct",
+        "judge": "missing"
+      }
+    ]
   },
   "judgeRegexDisagreements": [
     "B|q01|1",

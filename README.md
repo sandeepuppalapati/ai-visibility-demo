@@ -33,7 +33,7 @@ When the assistant can reach the brand's structured data, it uses it and stops r
 - With the server available, the model called a brand tool in 100% of answers.
 - Bramblewood share of voice on discovery questions: **40% → 50%**.
 - Top root cause in condition B: E07 – Only published price is a 2024 blog post ($119); current price is $139. (10 wrong answers).
-- Hand audit of judge labels: pending (see `results/runs/<run>/audit.csv`).
+- Judge vs. hand labels on 30 answers: 73.3% agreement (Cohen's κ 0.52).
 <!-- RESULTS:END -->
 
 ## How it works
