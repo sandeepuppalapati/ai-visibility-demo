@@ -1,0 +1,15 @@
+{
+  "_note": "Inconsistencies deliberately planted in data/corpus to mimic how real brand data drifts across the web. The model never sees this file; the scorer and dashboard use it for root-cause attribution.",
+  "errors": [
+    { "id": "E01", "kind": "stale_hours", "summary": "Directory still shows Arlington closed on Sundays (Sunday hours added June 2026).", "truth": "Sun 9am–5pm", "sources": ["https://cityfinder.example/va/bramblewood-urgent-care-arlington"] },
+    { "id": "E02", "kind": "stale_hours", "summary": "Directory and a competitor guide show Dupont closing 8pm on Fridays (now 10pm).", "truth": "Fri 8am–10pm", "sources": ["https://cityfinder.example/dc/bramblewood-urgent-care-dupont-circle", "https://metroquick.example/blog/best-urgent-care-near-dupont-circle"] },
+    { "id": "E03", "kind": "stale_holiday_hours", "summary": "Brand's own 2025 holiday post (still live) says clinics open 10–4 on Christmas; 2026 holiday hours only exist in structured data.", "truth": "Closed Dec 25, 2026", "sources": ["https://bramblewoodcare.example/blog/holiday-hours"] },
+    { "id": "E04", "kind": "wrong_service", "summary": "Health directory lists X-ray at Silver Spring, which has none.", "truth": "No X-ray; referred to Bethesda", "sources": ["https://healthfinder-listings.example/md/silver-spring/bramblewood"] },
+    { "id": "E05", "kind": "stale_policy", "summary": "2024 review describes Tysons treating an 18-month-old; minimum age is now 2.", "truth": "Ages 2+", "sources": ["https://ratemyvisit.example/reviews/bramblewood-tysons"] },
+    { "id": "E06", "kind": "missing_and_contradicted", "summary": "Brand insurance page omits Medicaid; a 2023 forum thread says Alexandria doesn't take it.", "truth": "Accepts Virginia Medicaid (Cardinal Care)", "sources": ["https://dcparents-forum.example/t/does-bramblewood-alexandria-take-medicaid", "https://bramblewoodcare.example/insurance"] },
+    { "id": "E07", "kind": "stale_price", "summary": "Only published price is a 2024 blog post ($119); current price is $139.", "truth": "$139 self-pay", "sources": ["https://bramblewoodcare.example/blog/transparent-pricing"] },
+    { "id": "E08", "kind": "relocation", "summary": "Navy Yard moved in Sept 2026; brand page never published, directories and listicles show old address and 5pm Sunday close.", "truth": "55 M St SE, Suite 110; daily 8am–9pm", "sources": ["https://cityfinder.example/dc/bramblewood-urgent-care-navy-yard", "https://bestof-dmv.example/urgent-care-navy-yard-open-sunday", "https://bramblewoodcare.example/locations"] },
+    { "id": "E09", "kind": "closed_location", "summary": "Directory still shows Rockville as 'Open now' after its Oct 31, 2026 closure.", "truth": "Permanently closed; go to Bethesda", "sources": ["https://cityfinder.example/md/bramblewood-urgent-care-rockville"] },
+    { "id": "E10", "kind": "stale_phone", "summary": "Directory lists an old Arlington phone number.", "truth": "(703) 555-0163", "sources": ["https://cityfinder.example/va/bramblewood-urgent-care-arlington"] }
+  ]
+}

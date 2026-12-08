@@ -1,0 +1,1266 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalOrganization",
+      "@id": "https://bramblewoodcare.example/#org",
+      "name": "Bramblewood Urgent Care",
+      "url": "https://bramblewoodcare.example",
+      "description": "FICTIONAL DEMO BRAND. Not a real business. Created to exercise an AI-answer accuracy evaluation.",
+      "telephone": "+1-202-555-0100",
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "telehealth",
+          "value": "Video visits available 7 days, 8am–10pm, at bramblewoodcare.example/telehealth"
+        }
+      ]
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/dupont-circle#clinic",
+      "identifier": "dupont-circle",
+      "name": "Bramblewood Urgent Care – Dupont Circle",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/dupont-circle",
+      "telephone": "+1-202-555-0141",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1520 Connecticut Ave NW, Suite 200",
+        "addressLocality": "Washington",
+        "addressRegion": "DC",
+        "postalCode": "20036",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.9105,
+        "longitude": -77.044
+      },
+      "areaServed": [
+        "Dupont Circle",
+        "Logan Circle",
+        "Foggy Bottom",
+        "Georgetown"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday"
+          ],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "22:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Eve",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-24",
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Day",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "New Year's Day",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-01",
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "x-ray",
+          "name": "On-site X-ray"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "stitches",
+          "name": "Stitches and laceration repair"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "flu-covid-strep-testing",
+          "name": "Flu, COVID-19 and strep testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "sti-testing",
+          "name": "STI testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "pediatric-care",
+          "name": "Pediatric urgent care"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Online check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Car-side check-in",
+          "value": false
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wheelchair accessible",
+          "value": true
+        }
+      ],
+      "knowsLanguage": [
+        "en",
+        "es"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "open"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "DC Medicaid"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 6
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        }
+      ],
+      "dateModified": "2026-11-02"
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/navy-yard#clinic",
+      "identifier": "navy-yard",
+      "name": "Bramblewood Urgent Care – Navy Yard",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/navy-yard",
+      "telephone": "+1-202-555-0157",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "55 M St SE, Suite 110",
+        "addressLocality": "Washington",
+        "addressRegion": "DC",
+        "postalCode": "20003",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.8768,
+        "longitude": -77.0068
+      },
+      "areaServed": [
+        "Navy Yard",
+        "Capitol Riverfront",
+        "Capitol Hill",
+        "Southwest Waterfront"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "08:00",
+          "closes": "21:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Eve",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-24",
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Day",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "New Year's Day",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-01",
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "x-ray",
+          "name": "On-site X-ray"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "stitches",
+          "name": "Stitches and laceration repair"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "flu-covid-strep-testing",
+          "name": "Flu, COVID-19 and strep testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "sti-testing",
+          "name": "STI testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "pediatric-care",
+          "name": "Pediatric urgent care"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Online check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Car-side check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wheelchair accessible",
+          "value": true
+        }
+      ],
+      "knowsLanguage": [
+        "en"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "open"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "DC Medicaid"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 6
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "relocatedFrom",
+          "value": "1100 New Jersey Ave SE, Washington, DC 20003"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "relocatedOn",
+          "value": "2026-09-14"
+        }
+      ],
+      "dateModified": "2026-09-15"
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/arlington-clarendon#clinic",
+      "identifier": "arlington-clarendon",
+      "name": "Bramblewood Urgent Care – Arlington (Clarendon)",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/arlington-clarendon",
+      "telephone": "+1-703-555-0163",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "3100 Wilson Blvd",
+        "addressLocality": "Arlington",
+        "addressRegion": "VA",
+        "postalCode": "22201",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.8867,
+        "longitude": -77.0946
+      },
+      "areaServed": [
+        "Arlington",
+        "Clarendon",
+        "Courthouse",
+        "Ballston",
+        "Rosslyn"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Eve",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-24",
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Day",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "New Year's Day",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-01",
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "x-ray",
+          "name": "On-site X-ray"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "stitches",
+          "name": "Stitches and laceration repair"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "flu-covid-strep-testing",
+          "name": "Flu, COVID-19 and strep testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "pediatric-care",
+          "name": "Pediatric urgent care"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Online check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Car-side check-in",
+          "value": false
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wheelchair accessible",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Free parking (garage, 2 hours validated)",
+          "value": true
+        }
+      ],
+      "knowsLanguage": [
+        "en"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "open"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "Virginia Medicaid (Cardinal Care)"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 6
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        }
+      ],
+      "dateModified": "2026-06-01"
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/old-town-alexandria#clinic",
+      "identifier": "old-town-alexandria",
+      "name": "Bramblewood Urgent Care – Old Town Alexandria",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/old-town-alexandria",
+      "telephone": "+1-703-555-0172",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "700 King St",
+        "addressLocality": "Alexandria",
+        "addressRegion": "VA",
+        "postalCode": "22314",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.8048,
+        "longitude": -77.0453
+      },
+      "areaServed": [
+        "Old Town",
+        "Alexandria",
+        "Del Ray"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Eve",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-24",
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Day",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "New Year's Day",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-01",
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "x-ray",
+          "name": "On-site X-ray"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "stitches",
+          "name": "Stitches and laceration repair"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "flu-covid-strep-testing",
+          "name": "Flu, COVID-19 and strep testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "dot-physicals",
+          "name": "Occupational health and DOT physicals"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "pediatric-care",
+          "name": "Pediatric urgent care"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Online check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Car-side check-in",
+          "value": false
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wheelchair accessible",
+          "value": true
+        }
+      ],
+      "knowsLanguage": [
+        "en"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "open"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "Virginia Medicaid (Cardinal Care)"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 6
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        }
+      ],
+      "dateModified": "2026-03-10"
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/bethesda#clinic",
+      "identifier": "bethesda",
+      "name": "Bramblewood Urgent Care – Bethesda",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/bethesda",
+      "telephone": "+1-301-555-0128",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "7500 Wisconsin Ave",
+        "addressLocality": "Bethesda",
+        "addressRegion": "MD",
+        "postalCode": "20814",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.985,
+        "longitude": -77.0941
+      },
+      "areaServed": [
+        "Bethesda",
+        "Chevy Chase",
+        "Rockville",
+        "North Bethesda"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday"
+          ],
+          "opens": "08:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Eve",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-24",
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Day",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "New Year's Day",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-01",
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "x-ray",
+          "name": "On-site X-ray"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "stitches",
+          "name": "Stitches and laceration repair"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "flu-covid-strep-testing",
+          "name": "Flu, COVID-19 and strep testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "pediatric-care",
+          "name": "Pediatric urgent care"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Online check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Car-side check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wheelchair accessible",
+          "value": true
+        }
+      ],
+      "knowsLanguage": [
+        "en"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "open"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "Maryland Medicaid"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 6
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        }
+      ],
+      "dateModified": "2026-11-20"
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/silver-spring#clinic",
+      "identifier": "silver-spring",
+      "name": "Bramblewood Urgent Care – Silver Spring",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/silver-spring",
+      "telephone": "+1-301-555-0186",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "8630 Fenton St",
+        "addressLocality": "Silver Spring",
+        "addressRegion": "MD",
+        "postalCode": "20910",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.9958,
+        "longitude": -77.0254
+      },
+      "areaServed": [
+        "Silver Spring",
+        "Takoma Park",
+        "Wheaton"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Eve",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-24",
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Day",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "New Year's Day",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-01",
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "stitches",
+          "name": "Stitches and laceration repair"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "flu-covid-strep-testing",
+          "name": "Flu, COVID-19 and strep testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "pediatric-care",
+          "name": "Pediatric urgent care"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Online check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Car-side check-in",
+          "value": false
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wheelchair accessible",
+          "value": true
+        }
+      ],
+      "knowsLanguage": [
+        "en",
+        "es",
+        "am"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "open"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "Maryland Medicaid"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 6
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "xRayReferral",
+          "value": "Patients needing X-ray are referred to Bramblewood Bethesda (7500 Wisconsin Ave)."
+        }
+      ],
+      "dateModified": "2026-05-04"
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/tysons#clinic",
+      "identifier": "tysons",
+      "name": "Bramblewood Urgent Care – Tysons",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/tysons",
+      "telephone": "+1-703-555-0194",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1961 Chain Bridge Rd",
+        "addressLocality": "Tysons",
+        "addressRegion": "VA",
+        "postalCode": "22102",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 38.9187,
+        "longitude": -77.228
+      },
+      "areaServed": [
+        "Tysons",
+        "McLean",
+        "Vienna",
+        "Falls Church"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Eve",
+          "validFrom": "2026-12-24",
+          "validThrough": "2026-12-24",
+          "opens": "09:00",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Christmas Day",
+          "validFrom": "2026-12-25",
+          "validThrough": "2026-12-25",
+          "opens": "00:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "New Year's Day",
+          "validFrom": "2027-01-01",
+          "validThrough": "2027-01-01",
+          "opens": "10:00",
+          "closes": "16:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "x-ray",
+          "name": "On-site X-ray"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "stitches",
+          "name": "Stitches and laceration repair"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "flu-covid-strep-testing",
+          "name": "Flu, COVID-19 and strep testing"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "dot-physicals",
+          "name": "Occupational health and DOT physicals"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "identifier": "pediatric-care",
+          "name": "Pediatric urgent care"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Online check-in",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Car-side check-in",
+          "value": false
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Wheelchair accessible",
+          "value": true
+        }
+      ],
+      "knowsLanguage": [
+        "en"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "open"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "Virginia Medicaid (Cardinal Care)"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 24
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        }
+      ],
+      "dateModified": "2025-08-01"
+    },
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://bramblewoodcare.example/locations/rockville#clinic",
+      "identifier": "rockville",
+      "name": "Bramblewood Urgent Care – Rockville",
+      "parentOrganization": {
+        "@id": "https://bramblewoodcare.example/#org"
+      },
+      "url": "https://bramblewoodcare.example/locations/rockville",
+      "telephone": "+1-301-555-0110",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "255 N Washington St",
+        "addressLocality": "Rockville",
+        "addressRegion": "MD",
+        "postalCode": "20850",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 39.0868,
+        "longitude": -77.153
+      },
+      "areaServed": [
+        "Rockville"
+      ],
+      "openingHoursSpecification": [],
+      "specialOpeningHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "name": "Permanently closed",
+          "validFrom": "2026-10-31",
+          "opens": "00:00",
+          "closes": "00:00"
+        }
+      ],
+      "availableService": [],
+      "amenityFeature": [],
+      "knowsLanguage": [
+        "en"
+      ],
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "Self-pay urgent care visit (base price)",
+        "price": "139.00",
+        "priceCurrency": "USD",
+        "validFrom": "2026-01-01"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "status",
+          "value": "permanently_closed"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "acceptedInsurance",
+          "value": [
+            "Aetna",
+            "CareFirst BlueCross BlueShield",
+            "Cigna",
+            "UnitedHealthcare",
+            "Medicare",
+            "Maryland Medicaid"
+          ]
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "minimumPatientAgeMonths",
+          "value": 6
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "walkInsWelcome",
+          "value": true
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "closedOn",
+          "value": "2026-10-31"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "patientsRedirectedTo",
+          "value": "bethesda"
+        }
+      ],
+      "dateModified": "2026-10-31"
+    }
+  ]
+}
