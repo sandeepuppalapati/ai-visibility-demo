@@ -122,4 +122,4 @@ Built end to end with Claude (Claude Code) over a weekend.
 
 **What Claude did:** wrote the code (MCP server, eval runner, judge, aggregator), authored the simulated web corpus and questions to my spec, built the dashboard, and ran the eval pipeline. I reviewed the outputs and had claims that didn't match the data corrected.
 
-The first 8 commits (Dec 8, 2026: scaffold through the hand audit) were made by Claude and show Claude as the author. Later commits are authored by my GitHub account with a `Co-authored-by: Claude` trailer.
+Claude wrote and committed the initial build (the first 8 commits, Dec 8). From the review pass on, commits are under my account with Claude as co-author.
