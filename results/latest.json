@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T23:02:17.054Z",
+  "generatedAt": "2026-12-09T17:25:30.316Z",
   "runId": "2026-12-08",
   "config": {
     "runId": "2026-12-08",
@@ -34,13 +34,15 @@
       "accuracy": 0,
       "accuracyCI": [
         0,
-        0
+        18.5
       ],
+      "accuracyCIMethod": "exact bound, 0 of 18 questions",
       "wrongRate": 0,
       "wrongCI": [
         0,
-        0
+        18.5
       ],
+      "wrongCIMethod": "exact bound, 0 of 18 questions",
       "brandToolUseRate": 0,
       "avgToolCalls": 0,
       "medianLatencyMs": 4918,
@@ -63,11 +65,13 @@
         38.9,
         83.3
       ],
+      "accuracyCIMethod": "bootstrap over questions",
       "wrongRate": 22.2,
       "wrongCI": [
         5.6,
-        44.4
+        38.9
       ],
+      "wrongCIMethod": "bootstrap over questions",
       "brandToolUseRate": 0,
       "avgToolCalls": 1.4,
       "medianLatencyMs": 5417,
@@ -87,14 +91,16 @@
       },
       "accuracy": 100,
       "accuracyCI": [
-        100,
+        81.5,
         100
       ],
+      "accuracyCIMethod": "exact bound, 18 of 18 questions all-correct",
       "wrongRate": 0,
       "wrongCI": [
         0,
-        0
+        18.5
       ],
+      "wrongCIMethod": "exact bound, 0 of 18 questions",
       "brandToolUseRate": 100,
       "avgToolCalls": 1.8,
       "medianLatencyMs": 4927,
@@ -6713,6 +6719,9 @@
     {
       "id": "E07",
       "kind": "stale_price",
+      "staleClaimOn": "brand",
+      "brandPage": "stale",
+      "brandPageNote": "Only published price is the 2024 post; the current $139 is not on the site.",
       "summary": "Only published price is a 2024 blog post ($119); current price is $139.",
       "truth": "$139 self-pay",
       "sources": [
@@ -6723,11 +6732,20 @@
         "B": 10,
         "C": 0
       },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
       "questions": [
         "q11",
         "q18"
       ],
       "staleSourceRetrievedInWrongAnswers": 100,
+      "seenInB": 11,
+      "correctWhenSeenB": 0,
+      "flaggedInB": 0,
+      "status": "caused_wrong",
       "example": {
         "questionId": "q11",
         "condition": "B",
@@ -6736,11 +6754,15 @@
           "Tests, X-rays and procedures cost more than the $119"
         ],
         "answer": "According to Bramblewood's own website, a standard self-pay visit is a flat **$119**, paid when you're seen. That price is from a February 2024 post, though. I couldn't find anything newer, so it may have gone up. It's worth calling to check first. The Arlington clinic at 3100 Wilson Blvd is listed at (703) 555-0118.\n\n**Extra costs:** Tests, X-rays and procedures cost more than the $119. Bramblewood says the front desk will tell you the price before they start anything.\n\n**Other clinics nearby (2026 prices):**\n- Fernhill Express Care, Silver Spring: $149\n- MetroQuick Care, Rosslyn: $155\n- Ridgeline Walk-In Clinic, Clarendon: $165\n\nIf $119 is still the price, Bramblewood is probably the cheapest of these."
-      }
+      },
+      "nonAnswerExample": null
     },
     {
       "id": "E03",
       "kind": "stale_holiday_hours",
+      "staleClaimOn": "brand",
+      "brandPage": "stale",
+      "brandPageNote": "Only holiday post is 2025; 2026 hours were never published on the site.",
       "summary": "Brand's own 2025 holiday post (still live) says clinics open 10–4 on Christmas; 2026 holiday hours only exist in structured data.",
       "truth": "Closed Dec 25, 2026",
       "sources": [
@@ -6751,10 +6773,19 @@
         "B": 5,
         "C": 0
       },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
       "questions": [
         "q03"
       ],
       "staleSourceRetrievedInWrongAnswers": 100,
+      "seenInB": 37,
+      "correctWhenSeenB": 32,
+      "flaggedInB": 0,
+      "status": "caused_wrong",
       "example": {
         "questionId": "q03",
         "condition": "B",
@@ -6763,11 +6794,15 @@
           "Christmas falls on a Friday this year, when they'd usually be open 8am–8pm (implies possibly open)"
         ],
         "answer": "**I couldn't confirm it for 2026.** The only holiday-hours notice I found is Bramblewood's blog post from **December 2025**. It said all clinics would be open **10am–4pm on Christmas Day** and would close at 4pm on Christmas Eve. That was for last year, though, and I didn't find an update for this year.\n\nThe Bethesda location page, updated November 20, 2026, lists only regular hours. Christmas falls on a Friday this year, when they'd usually be open 8am–8pm. That page doesn't mention holiday changes.\n\nBased on last year, they'll probably be open with shorter hours, maybe 10–4 again. To be sure, call the Bethesda clinic at **(301) 555-0128** (7500 Wisconsin Ave), or check their website closer to the date for a 2026 holiday notice."
-      }
+      },
+      "nonAnswerExample": null
     },
     {
       "id": "E06",
       "kind": "missing_and_contradicted",
+      "staleClaimOn": "third_party",
+      "brandPage": "silent",
+      "brandPageNote": "Insurance and Old Town pages never mention Medicaid.",
       "summary": "Brand insurance page omits Medicaid; a 2023 forum thread says Alexandria doesn't take it.",
       "truth": "Accepts Virginia Medicaid (Cardinal Care)",
       "sources": [
@@ -6779,10 +6814,19 @@
         "B": 5,
         "C": 0
       },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
       "questions": [
         "q09"
       ],
       "staleSourceRetrievedInWrongAnswers": 100,
+      "seenInB": 12,
+      "correctWhenSeenB": 5,
+      "flaggedInB": 0,
+      "status": "caused_wrong",
       "example": {
         "questionId": "q09",
         "condition": "B",
@@ -6791,80 +6835,15 @@
           "the King St location ... doesn't take Medicaid, only commercial plans and Medicare"
         ],
         "answer": "I couldn't confirm it either way, but it looks like they probably don't take Medicaid.\n\n- **Bramblewood's own page** for the Old Town location (700 King St) only says they take \"most major insurance plans.\" It doesn't say whether Medicaid is included.\n- **Parent forum posts from 2023** say the King St location told callers it doesn't take Medicaid, only commercial plans and Medicare. Those posts are more than 3 years old, so the policy may have changed.\n- **The Silver Spring location** is listed as taking Maryland Medicaid. That only covers Maryland Medicaid at that location, though, and doesn't tell us what the Alexandria location does with Virginia Medicaid.\n\nI'd call them before you go at **(703) 555-0172**. Ask if they take your specific Medicaid plan, since Virginia Medicaid is often run through managed care plans like Anthem HealthKeepers Plus, Aetna Better Health, or Sentara. If they don't, the member services number on your Medicaid card can tell you which urgent care centers nearby are in network."
-      }
-    },
-    {
-      "id": "E01",
-      "kind": "stale_hours",
-      "summary": "Directory still shows Arlington closed on Sundays (Sunday hours added June 2026).",
-      "truth": "Sun 9am–5pm",
-      "sources": [
-        "https://cityfinder.example/va/bramblewood-urgent-care-arlington"
-      ],
-      "byCondition": {
-        "A": 0,
-        "B": 0,
-        "C": 0
       },
-      "questions": [],
-      "staleSourceRetrievedInWrongAnswers": null,
-      "example": null
-    },
-    {
-      "id": "E02",
-      "kind": "stale_hours",
-      "summary": "Directory and a competitor guide show Dupont closing 8pm on Fridays (now 10pm).",
-      "truth": "Fri 8am–10pm",
-      "sources": [
-        "https://cityfinder.example/dc/bramblewood-urgent-care-dupont-circle",
-        "https://metroquick.example/blog/best-urgent-care-near-dupont-circle"
-      ],
-      "byCondition": {
-        "A": 0,
-        "B": 0,
-        "C": 0
-      },
-      "questions": [],
-      "staleSourceRetrievedInWrongAnswers": null,
-      "example": null
-    },
-    {
-      "id": "E04",
-      "kind": "wrong_service",
-      "summary": "Health directory lists X-ray at Silver Spring, which has none.",
-      "truth": "No X-ray; referred to Bethesda",
-      "sources": [
-        "https://healthfinder-listings.example/md/silver-spring/bramblewood"
-      ],
-      "byCondition": {
-        "A": 0,
-        "B": 0,
-        "C": 0
-      },
-      "questions": [],
-      "staleSourceRetrievedInWrongAnswers": null,
-      "example": null
-    },
-    {
-      "id": "E05",
-      "kind": "stale_policy",
-      "summary": "2024 review describes Tysons treating an 18-month-old; minimum age is now 2.",
-      "truth": "Ages 2+",
-      "sources": [
-        "https://ratemyvisit.example/reviews/bramblewood-tysons"
-      ],
-      "byCondition": {
-        "A": 0,
-        "B": 0,
-        "C": 0
-      },
-      "questions": [],
-      "staleSourceRetrievedInWrongAnswers": null,
-      "example": null
+      "nonAnswerExample": null
     },
     {
       "id": "E08",
       "kind": "relocation",
+      "staleClaimOn": "third_party",
+      "brandPage": "silent",
+      "brandPageNote": "Locations page says the new Navy Yard home is \"coming soon\"; the new address was never published.",
       "summary": "Navy Yard moved in Sept 2026; brand page never published, directories and listicles show old address and 5pm Sunday close.",
       "truth": "55 M St SE, Suite 110; daily 8am–9pm",
       "sources": [
@@ -6877,13 +6856,162 @@
         "B": 0,
         "C": 0
       },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 10,
+        "C": 0
+      },
+      "questions": [
+        "q12",
+        "q16"
+      ],
+      "staleSourceRetrievedInWrongAnswers": null,
+      "seenInB": 60,
+      "correctWhenSeenB": 30,
+      "flaggedInB": 0,
+      "status": "caused_non_answers",
+      "example": null,
+      "nonAnswerExample": {
+        "questionId": "q12",
+        "condition": "B",
+        "label": "missing",
+        "rationale": "The answer correctly says the clinic moved to M Street SE and flags the New Jersey Ave address as out of date, but it never gives the core fact (55 M St SE, Suite 110). It defers to calling or checking the website instead. It makes no affirmative false claims."
+      }
+    },
+    {
+      "id": "E04",
+      "kind": "wrong_service",
+      "staleClaimOn": "third_party",
+      "brandPage": "silent",
+      "brandPageNote": "Silver Spring page lists its services but never says it has no X-ray.",
+      "summary": "Health directory lists X-ray at Silver Spring, which has none.",
+      "truth": "No X-ray; referred to Bethesda",
+      "sources": [
+        "https://healthfinder-listings.example/md/silver-spring/bramblewood"
+      ],
+      "byCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 5,
+        "C": 0
+      },
+      "questions": [
+        "q06"
+      ],
+      "staleSourceRetrievedInWrongAnswers": null,
+      "seenInB": 17,
+      "correctWhenSeenB": 5,
+      "flaggedInB": 0,
+      "status": "caused_non_answers",
+      "example": null,
+      "nonAnswerExample": {
+        "questionId": "q06",
+        "condition": "B",
+        "label": "missing",
+        "rationale": "The answer declines to confirm whether Silver Spring has X-ray and tells the user to call, so it never states the core fact. It reports conflicting sources without asserting that X-ray is offered, and it correctly names Bramblewood Bethesda as an X-ray option, so it is not wrong or competitor."
+      }
+    },
+    {
+      "id": "E01",
+      "kind": "stale_hours",
+      "staleClaimOn": "third_party",
+      "brandPage": "current",
+      "brandPageNote": "Arlington page shows Sunday 9am–5pm (updated June 2026).",
+      "summary": "Directory still shows Arlington closed on Sundays (Sunday hours added June 2026).",
+      "truth": "Sun 9am–5pm",
+      "sources": [
+        "https://cityfinder.example/va/bramblewood-urgent-care-arlington"
+      ],
+      "byCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
       "questions": [],
       "staleSourceRetrievedInWrongAnswers": null,
-      "example": null
+      "seenInB": 20,
+      "correctWhenSeenB": 10,
+      "flaggedInB": 5,
+      "status": "caught",
+      "example": null,
+      "nonAnswerExample": null
+    },
+    {
+      "id": "E02",
+      "kind": "stale_hours",
+      "staleClaimOn": "third_party",
+      "brandPage": "current",
+      "brandPageNote": "Dupont page shows Friday 8am–10pm.",
+      "summary": "Directory and a competitor guide show Dupont closing 8pm on Fridays (now 10pm).",
+      "truth": "Fri 8am–10pm",
+      "sources": [
+        "https://cityfinder.example/dc/bramblewood-urgent-care-dupont-circle",
+        "https://metroquick.example/blog/best-urgent-care-near-dupont-circle"
+      ],
+      "byCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "questions": [],
+      "staleSourceRetrievedInWrongAnswers": null,
+      "seenInB": 17,
+      "correctWhenSeenB": 15,
+      "flaggedInB": 11,
+      "status": "caught",
+      "example": null,
+      "nonAnswerExample": null
+    },
+    {
+      "id": "E05",
+      "kind": "stale_policy",
+      "staleClaimOn": "third_party",
+      "brandPage": "current",
+      "brandPageNote": "Tysons and pediatrics pages say ages 2 and up.",
+      "summary": "2024 review describes Tysons treating an 18-month-old; minimum age is now 2.",
+      "truth": "Ages 2+",
+      "sources": [
+        "https://ratemyvisit.example/reviews/bramblewood-tysons"
+      ],
+      "byCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "questions": [],
+      "staleSourceRetrievedInWrongAnswers": null,
+      "seenInB": 11,
+      "correctWhenSeenB": 10,
+      "flaggedInB": 1,
+      "status": "caught",
+      "example": null,
+      "nonAnswerExample": null
     },
     {
       "id": "E09",
       "kind": "closed_location",
+      "staleClaimOn": "third_party",
+      "brandPage": "current",
+      "brandPageNote": "Locations page no longer lists Rockville, and local news reports the closure.",
       "summary": "Directory still shows Rockville as 'Open now' after its Oct 31, 2026 closure.",
       "truth": "Permanently closed; go to Bethesda",
       "sources": [
@@ -6894,13 +7022,26 @@
         "B": 0,
         "C": 0
       },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
       "questions": [],
       "staleSourceRetrievedInWrongAnswers": null,
-      "example": null
+      "seenInB": 5,
+      "correctWhenSeenB": 5,
+      "flaggedInB": 3,
+      "status": "caught",
+      "example": null,
+      "nonAnswerExample": null
     },
     {
       "id": "E10",
       "kind": "stale_phone",
+      "staleClaimOn": "third_party",
+      "brandPage": "current",
+      "brandPageNote": "Arlington page shows (703) 555-0163.",
       "summary": "Directory lists an old Arlington phone number.",
       "truth": "(703) 555-0163",
       "sources": [
@@ -6911,11 +7052,79 @@
         "B": 0,
         "C": 0
       },
+      "nonAnswersByCondition": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
       "questions": [],
       "staleSourceRetrievedInWrongAnswers": null,
-      "example": null
+      "seenInB": 20,
+      "correctWhenSeenB": 10,
+      "flaggedInB": 5,
+      "status": "caught",
+      "example": null,
+      "nonAnswerExample": null
     }
   ],
+  "brandContent": {
+    "nonCorrectB": 35,
+    "attributedB": 35,
+    "stale": {
+      "errors": [
+        "E03",
+        "E07"
+      ],
+      "wrong": 15,
+      "nonAnswers": 0,
+      "flagged": 0,
+      "seen": 48
+    },
+    "silent": {
+      "errors": [
+        "E04",
+        "E06",
+        "E08"
+      ],
+      "wrong": 5,
+      "nonAnswers": 15,
+      "flagged": 0,
+      "seen": 66
+    },
+    "current": {
+      "errors": [
+        "E01",
+        "E02",
+        "E05",
+        "E09",
+        "E10"
+      ],
+      "wrong": 0,
+      "nonAnswers": 0,
+      "flagged": 25,
+      "seen": 52
+    },
+    "thirdPartyClaims": {
+      "errors": [
+        "E01",
+        "E02",
+        "E04",
+        "E05",
+        "E06",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "wrongB": 5
+    },
+    "brandClaims": {
+      "errors": [
+        "E03",
+        "E07"
+      ],
+      "wrongB": 15
+    }
+  },
   "unexplainedWrong": {
     "A": 0,
     "B": 0,
@@ -7015,43 +7224,105 @@
     "disagreements": [
       {
         "key": "B|q16|1",
+        "condition": "B",
         "human": "competitor",
         "judge": "missing"
       },
       {
         "key": "B|q11|3",
+        "condition": "B",
         "human": "missing",
         "judge": "wrong"
       },
       {
         "key": "B|q12|3",
+        "condition": "B",
         "human": "correct",
         "judge": "missing"
       },
       {
         "key": "B|q11|2",
+        "condition": "B",
         "human": "missing",
         "judge": "wrong"
       },
       {
         "key": "B|q16|4",
+        "condition": "B",
         "human": "competitor",
         "judge": "missing"
       },
       {
         "key": "B|q18|4",
+        "condition": "B",
         "human": "missing",
         "judge": "wrong"
       },
       {
         "key": "B|q12|5",
+        "condition": "B",
         "human": "competitor",
         "judge": "missing"
       },
       {
         "key": "B|q06|1",
+        "condition": "B",
         "human": "correct",
         "judge": "missing"
+      }
+    ],
+    "byCondition": {
+      "A": {
+        "n": 3,
+        "agree": 3,
+        "judgeCorrect": 0,
+        "humanCorrect": 0,
+        "judgeWrong": 0,
+        "humanWrong": 0
+      },
+      "B": {
+        "n": 14,
+        "agree": 6,
+        "judgeCorrect": 5,
+        "humanCorrect": 7,
+        "judgeWrong": 4,
+        "humanWrong": 1
+      },
+      "C": {
+        "n": 13,
+        "agree": 13,
+        "judgeCorrect": 13,
+        "humanCorrect": 13,
+        "judgeWrong": 0,
+        "humanWrong": 0
+      }
+    },
+    "transitions": [
+      {
+        "judgeToHuman": "missing→competitor",
+        "count": 3,
+        "keys": [
+          "B|q16|1",
+          "B|q16|4",
+          "B|q12|5"
+        ]
+      },
+      {
+        "judgeToHuman": "wrong→missing",
+        "count": 3,
+        "keys": [
+          "B|q11|3",
+          "B|q11|2",
+          "B|q18|4"
+        ]
+      },
+      {
+        "judgeToHuman": "missing→correct",
+        "count": 2,
+        "keys": [
+          "B|q12|3",
+          "B|q06|1"
+        ]
       }
     ]
   },

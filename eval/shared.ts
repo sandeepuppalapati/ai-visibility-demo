@@ -10,7 +10,12 @@ export type Question = {
   id: string; category: string; text: string; gold: string; requiredFacts: string[];
   staleClaims: StaleClaim[]; discovery?: boolean;
 };
-export type SeededError = { id: string; kind: string; summary: string; truth: string; sources: string[] };
+export type SeededError = {
+  id: string; kind: string; summary: string; truth: string; sources: string[];
+  staleClaimOn: "brand" | "third_party"; // where the false claim is published
+  brandPage: "stale" | "silent" | "current"; // the brand's own site for this fact
+  brandPageNote: string;
+};
 export type Condition = "A" | "B" | "C";
 
 export const questionsDoc = readJson<{ context: { today: string; userLocation: string }; questions: Question[] }>("data/questions.json");

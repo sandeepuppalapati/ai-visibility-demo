@@ -79,3 +79,18 @@ details.tableview summary { cursor: pointer; }
 @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .barrow { grid-template-columns: 1fr; } .grid { grid-template-columns: minmax(160px,1fr) repeat(3, 64px); } h1 { font-size: 27px; } }
 ul.plain { list-style: disc; padding-left: 20px; } ul.plain li { margin-top: 4px; }
 @media (forced-colors: active) { .seg, .cell, .chip { forced-color-adjust: none; border: 1px solid CanvasText; } }
+/* Wide tables scroll inside their card instead of widening the page. */
+.scrollx, details.tableview { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.rc { min-width: 860px; }
+table.rc td:first-child { min-width: 200px; }
+@media (max-width: 480px) {
+  .wrap { padding-left: 14px; padding-right: 14px; }
+  .card { padding: 14px; }
+  .grid { grid-template-columns: minmax(0, 1fr) repeat(3, 52px); font-size: 13px; }
+  .grid .q { word-break: break-word; }
+  .tiles { grid-template-columns: 1fr; }
+  table.t { font-size: 12.5px; }
+}
+.drawer, .trial, .trial pre, .k .mono { overflow-wrap: anywhere; min-width: 0; }
+.only-narrow { display: none; }
+@media (max-width: 760px) { .only-narrow { display: block; } }

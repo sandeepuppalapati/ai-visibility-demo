@@ -11,12 +11,16 @@
 The fictional data is only there to exercise the method. What carries over to a real brand:
 
 1. **Measure.** Ask an assistant the questions customers actually ask ("Is the Arlington branch open Sunday?", "Can I get an X-ray in Silver Spring?", "Best urgent care near Dupont Circle?"). Score every answer against the brand's own schema.org data as **correct / wrong / missing / competitor named instead**.
-2. **Explain.** Trace each wrong answer to the source that caused it: a stale directory listing, last year's holiday post, a relocated clinic still listed at its old address. That turns "AI is wrong about us" into a **prioritized fix list**.
+2. **Explain.** Trace each wrong or missing answer to the source that caused it: last year's holiday post, an old pricing page, a relocated clinic whose new address was never published, a stale directory listing. That turns "AI is wrong about us" into a **prioritized fix list**.
 3. **Fix and re-measure.** Give the assistant the brand's authoritative data through an MCP server, ask the same questions again, and show the change.
 
 ## Headline insight: the gap is distribution, not data
 
 When the assistant can reach the brand's structured data, it uses it and stops repeating stale listings (numbers below). **But assistants don't discover a brand's MCP server on their own today. Here it is wired in by hand.** Most brands already have accurate data somewhere. The unsolved problem is **how that authoritative data reaches the assistants answering their customers**, and how a brand proves it did. That is where the product opportunity is (see [PRODUCT.md](PRODUCT.md)).
+
+## Second finding: wrong answers start with the brand's own content
+
+In condition B every wrong or missing answer traces to a fact the **brand's own site** had stale (an old pricing post, last year's holiday post) or never published (Medicaid, the X-ray referral, the relocated clinic's address). Stale third-party listings that contradicted a *current* brand page caused **0 wrong answers**. The model mostly flagged or ignored them. One third-party claim did cause wrong answers (E06, "doesn't take Medicaid"), but only where the brand's page said nothing. The counts are computed in `eval/aggregate.ts` from the tags in `data/seeded-errors.json` and appear in the Results block below. One model, one authored corpus: treat this as a hypothesis worth testing on real brands.
 
 ## Results
 
@@ -25,15 +29,18 @@ When the assistant can reach the brand's structured data, it uses it and stops r
 
 | Condition | Answers | Correct | Wrong | Competitor instead | Missing | Accuracy (95% CI) |
 |---|---|---|---|---|---|---|
-| A. Model only | 90 | 0 | 0 | 13 | 77 | **0%** (0–0) |
+| A. Model only | 90 | 0 | 0 | 13 | 77 | **0%** (≤18.5%¹) |
 | B. Messy web | 90 | 55 | 20 | 0 | 15 | **61.1%** (38.9–83.3) |
-| C. Web + brand MCP | 90 | 90 | 0 | 0 | 0 | **100%** (100–100) |
+| C. Web + brand MCP | 90 | 90 | 0 | 0 | 0 | **100%** (≥81.5%¹) |
+
+¹ Condition A got every question wrong or unanswered in all 5 trials; Condition C got every question right in all 5 trials, so the bootstrap interval collapses to a single point. These bounds are exact one-sided 97.5% bounds that treat each of the 18 questions as one observation. They are not claims of 0% or 100% accuracy in general.
 
 - Accuracy: **61.1% → 100%** with the brand's MCP server connected. Wrong answers: **22.2% → 0%**.
 - With the server available, the model called a brand tool in 100% of answers.
+- Where wrong answers came from: all 35 answers in condition B that weren't correct trace to a planted error where **the brand's own site was stale** (E03, E07: 15 wrong, 0 missing) **or silent** (E04, E06, E08: 5 wrong, 15 missing). Stale third-party listings where the brand page was current (E01, E02, E05, E09, E10) caused **0 wrong answers**, though those listings turned up in 52 of 90 answers.
 - Bramblewood share of voice on discovery questions: **40% → 50%**.
-- Top root cause in condition B: E07 – Only published price is a 2024 blog post ($119); current price is $139. (10 wrong answers).
-- Judge vs. hand labels on 30 answers: 73.3% agreement (Cohen's κ 0.52).
+- Top root cause in condition B: E07: Only published price is a 2024 blog post ($119); current price is $139. (10 wrong answers).
+- Judge vs. hand labels on 30 answers: 73.3% agreement (Cohen's κ 0.52). By condition: A 3/3, B 6/14, C 13/13. The 8 disagreements: judge said missing, hand label competitor (×3); judge said wrong, hand label missing (×3); judge said missing, hand label correct (×2). All 8 are in condition B; none of the judge disagreements are in condition A or C. Tables use the judge's labels.
 <!-- RESULTS:END -->
 
 ## How it works
@@ -63,9 +70,9 @@ eval/                  run → judge → audit → aggregate
 - **Deterministic checks:** regex for known stale values, plus brand/competitor name detection, which also drives share of voice.
 - **A Claude judge with structured output:** it sees the gold answer and the list of known stale claims, and assigns the label.
 
-About 30 answers are hand-labelled to report judge agreement (Cohen's κ). The 95% intervals come from a bootstrap over questions.
+30 answers were hand-labelled to report judge agreement (Cohen's κ), broken down by condition and by direction of disagreement in the Results block. The 95% intervals come from a bootstrap over questions; when every question has the same outcome the bootstrap collapses, and an exact one-sided bound over the 18 questions is shown instead.
 
-**Root cause.** A wrong answer is attributed to a planted inconsistency when it repeats that error's stale claim. The dashboard also shows whether the stale page was in the search results for that answer.
+**Root cause.** A wrong answer is attributed to a planted inconsistency when it repeats that error's stale claim. A missing or competitor answer is attributed to the question's planted inconsistency when that error's stale page was among the pages the model retrieved. Each planted error is tagged with where the stale claim lives (`brand` or `third_party`) and what the brand's own page says about the fact (`stale`, `silent` or `current`); the second finding groups by that tag. A row with 0 wrong and 0 missing answers whose stale page was retrieved is marked *Caught*.
 
 ## Run it
 
@@ -98,10 +105,21 @@ Try the MCP server from any MCP client:
 - **One assistant.** Only Claude (`claude-opus-5-5`, effort `medium`) was measured. Real coverage means ChatGPT, Gemini, Perplexity and Google AI Overviews, each queried the way it actually retrieves.
 - **Authored web.** About 40% of facts have a conflicting source, and that is a design choice. The absolute numbers describe this corpus; the method is what transfers.
 - **Authored questions.** The 18 questions were written for this demo. A real deployment would start from search-console queries, call-center logs and "People also ask".
-- **A model judges a model.** That is why the judge's agreement with hand labels is published.
+- **A model judges a model.** That is why the judge's agreement with hand labels is published. Agreement is 73% overall (κ 0.52) and every disagreement is in condition B, where answers hedge between sources. Condition C's 100% rests on judge labels that matched the hand labels on all 13 audited C answers, not on a perfect judge.
+- **Real businesses in condition A.** With no tools, 13 answers recommended real local providers instead of the fictional brand. Share of voice counts only the fictional names, so those answers are outside it.
 
 ## Also in this repo
 
-- [PRODUCT.md](PRODUCT.md): if I built this at Yext. Buyer, decision, one metric, what's next.
-- [FEEDBACK.md](FEEDBACK.md): what multi-location marketing and ops people said when shown the dashboard.
+- [PRODUCT.md](PRODUCT.md): if I built this as a product. Buyer, decision, one metric, what's next.
+- [FEEDBACK.md](FEEDBACK.md): interview guide; sessions in progress.
 - [DEMO_SCRIPT.md](DEMO_SCRIPT.md): 2-minute demo video script.
+
+## How this was built
+
+Built end to end with Claude (Claude Code) over a weekend.
+
+**What I decided:** measuring three conditions (model only, messy web, web plus the brand's MCP server) so the fix is tested against a realistic before; planting stale sources on purpose so every wrong answer can be traced to a cause; hand-auditing the judge and publishing its agreement, disagreements included; using a fictional brand so no real business is scored; stating the limits up front; and framing it as a product (buyer, decision, one metric) rather than a benchmark.
+
+**What Claude did:** wrote the code (MCP server, eval runner, judge, aggregator), authored the simulated web corpus and questions to my spec, built the dashboard, and ran the eval pipeline. I reviewed the outputs and had claims that didn't match the data corrected.
+
+Commits are authored by my GitHub account with a `Co-authored-by: Claude` trailer.
