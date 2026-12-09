@@ -16,7 +16,7 @@ The fictional data is only there to exercise the method. What carries over to a 
 
 ## Headline insight: the gap is distribution, not data
 
-When the assistant can reach the brand's structured data, it uses it and stops repeating stale listings (numbers below). **But assistants don't discover a brand's MCP server on their own today. Here it is wired in by hand.** Most brands already have accurate data somewhere. The unsolved problem is **how that authoritative data reaches the assistants answering their customers**, and how a brand proves it did. That is where the product opportunity is (see [PRODUCT.md](PRODUCT.md)).
+When the assistant can reach the brand's structured data, it uses it and stops repeating outdated information (numbers below). **But assistants don't discover a brand's MCP server on their own today. Here it is wired in by hand.** Most brands already have accurate data somewhere. The unsolved problem is **how that authoritative data reaches the assistants answering their customers**, and how a brand proves it did. That is where the product opportunity is (see [PRODUCT.md](PRODUCT.md)).
 
 ## Second finding: wrong answers start with the brand's own content
 
@@ -33,7 +33,7 @@ In condition B every wrong or missing answer traces to a fact the **brand's own 
 | B. Messy web | 90 | 55 | 20 | 0 | 15 | **61.1%** (38.9–83.3) |
 | C. Web + brand MCP | 90 | 90 | 0 | 0 | 0 | **100%** (≥81.5%¹) |
 
-¹ Condition A got every question wrong or unanswered in all 5 trials; Condition C got every question right in all 5 trials, so the bootstrap interval collapses to a single point. These bounds are exact one-sided 97.5% bounds that treat each of the 18 questions as one observation. They are not claims of 0% or 100% accuracy in general.
+¹ Condition A answered no question correctly in any of 5 trials; Condition C answered every question correctly in all 5 trials, so the bootstrap interval collapses to a single point. These bounds are exact one-sided 97.5% bounds that treat each of the 18 questions as one observation. They are not claims of 0% or 100% accuracy in general.
 
 - Accuracy: **61.1% → 100%** with the brand's MCP server connected. Wrong answers: **22.2% → 0%**.
 - With the server available, the model called a brand tool in 100% of answers.
